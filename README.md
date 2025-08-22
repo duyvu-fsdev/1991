@@ -1,8 +1,15 @@
-# 1991
+# 🍻 1991 — Pub Management App
 
-**1991** is a pub management application, built as a full-stack project with **Ionic Angular (frontend)**, **Node.js + Express (backend)** and **SQL Server (database)**.
+**1991** is a full-stack pub management application built with:
+
+- 🧩 **Frontend**: Ionic Angular
+- ⚙️ **Backend**: Node.js + Express
+- 🗄️ **Database**: SQL Server
 
 ---
+
+📘 **Note**: This README is continuously updated with each commit.  
+Please read it carefully before running or testing to avoid unexpected issues.
 
 ## 1. Project Setup
 
@@ -45,7 +52,7 @@ npx tsc --init
 ```
 
 ```json
-#tsconfig.json
+// tsconfig.json
 
 {
   "compilerOptions": {
@@ -60,13 +67,12 @@ npx tsc --init
     "skipLibCheck": true
   }
 }
-
 ```
 
 - Create `src/index.ts` with a simple Hello World server
 
 ```ts
-#src / index.ts;
+// src/index.ts;
 
 import express, { Request, Response } from "express";
 import dotenv from "dotenv";
@@ -98,6 +104,8 @@ app.listen(port, () => {
 - Update `package.json` scripts :
 
 ```json
+// package.json
+
 "scripts": {
     ...
    "dev": "nodemon src/index.ts"
@@ -107,5 +115,7 @@ app.listen(port, () => {
 - Create `.env` (I will use the `.env.example` file instead when pushing but in reality we use the `.env` file)
 
 ```env
+// .env
+
 PORT=8080
 ```
