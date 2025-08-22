@@ -1,0 +1,70 @@
+# ==========================
+# Node.js (backend + frontend)
+# ==========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# ==========================
+# Environment files
+# ==========================
+.env
+.env.*.local
+
+# ==========================
+# Build / output
+# ==========================
+# Frontend (Ionic/Angular)
+frontend/www/
+frontend/build/
+frontend/dist/
+frontend/out-tsc/
+
+# Backend (Node.js + TypeScript)
+backend/dist/
+backend/*.js
+backend/*.js.map
+
+# ==========================
+# IDE / Editor
+# ==========================
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# ==========================
+# System files
+# ==========================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==========================
+# Temporary / backup
+# ==========================
+*.tmp
+*.bak
+*.swp
+
+# ==========================
+# Cordova / Capacitor / Native (frontend)
+# ==========================
+frontend/plugins/
+frontend/platforms/
+frontend/android/
+frontend/ios/
+frontend/*.keystore
+
+# ==========================
+# TypeScript specific
+# ==========================
+*.tsbuildinfo
+
+# ==========================
+# Backend uploads (giữ folder nhưng bỏ hết file)
+# ==========================
+backend/uploads
