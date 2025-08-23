@@ -17,17 +17,17 @@ Please read it carefully before running or testing to avoid unexpected issues.
 
 - The proposed project structure is as follows:
 
-```
-1991 (root)
-├── backend
-└── frontend
-```
+  ```
+  1991 (root)
+  ├── backend
+  └── frontend
+  ```
 
 - Initialize Git repository
 
-```
-git init
-```
+  ```
+  git init
+  ```
 
 - Create `README.md`
 - Create `.gitignore`
@@ -40,82 +40,110 @@ git init
 - Run `npm init -y`
 - Install basic packages:
 
-```bash
-npm install express dotenv cors body-parser
-npm install -D typescript ts-node nodemon @types/node @types/express @types/cors
-```
+  ```bash
+  npm install express dotenv cors body-parser
+  npm install -D typescript ts-node nodemon @types/node @types/express @types/cors
+  ```
 
 - Initialize TypeScript config:
 
-```bash
-npx tsc --init
-```
+  ```bash
+  npx tsc --init
+  ```
 
-```json
-// tsconfig.json
+  ```json
+  // tsconfig.json
 
-{
-  "compilerOptions": {
-    "target": "ES6",
-    "module": "commonjs",
-    "allowJs": true,
-    "outDir": "./build",
-    "rootDir": "./src",
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "strict": true,
-    "skipLibCheck": true
+  {
+    "compilerOptions": {
+      "target": "ES6",
+      "module": "commonjs",
+      "allowJs": true,
+      "outDir": "./build",
+      "rootDir": "./src",
+      "esModuleInterop": true,
+      "forceConsistentCasingInFileNames": true,
+      "strict": true,
+      "skipLibCheck": true
+    }
   }
-}
-```
+  ```
 
 - Create `src/index.ts` with a simple Hello World server
 
-```ts
-// src/index.ts;
+  ```ts
+  // src/index.ts;
 
-import express, { Request, Response } from "express";
-import dotenv from "dotenv";
-import cors from "cors";
-import bodyParser from "body-parser";
+  import express, { Request, Response } from "express";
+  import dotenv from "dotenv";
+  import cors from "cors";
+  import bodyParser from "body-parser";
 
-dotenv.config();
-let app = express();
-let port = process.env.PORT;
+  dotenv.config();
+  let app = express();
+  let port = process.env.PORT;
 
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true }));
+  app.use(bodyParser.json());
+  app.use(bodyParser.urlencoded({ extended: true }));
 
-const options: cors.CorsOptions = {
-  origin: true,
-  credentials: true,
-};
-app.use(cors(options));
-app.get("/", (req: Request, res: Response) => {
-  return res.status(200).send({ response: "Hello world ! I'm 1991" });
-});
+  const options: cors.CorsOptions = {
+    origin: true,
+    credentials: true,
+  };
+  app.use(cors(options));
+  app.get("/", (req: Request, res: Response) => {
+    return res.status(200).send({ response: "Hello world ! I'm 1991" });
+  });
 
-app.listen(port, () => {
-  console.log(`Server listening on port ${port}`);
-  console.log("_________________________________");
-});
-```
+  app.listen(port, () => {
+    console.log(`Server listening on port ${port}`);
+    console.log("_________________________________");
+  });
+  ```
 
 - Update `package.json` scripts :
 
-```json
-// package.json
+  ```json
+  // package.json
 
-"scripts": {
-    ...
-   "dev": "nodemon src/index.ts"
-}
-```
+  "scripts": {
+      ...
+    "dev": "nodemon src/index.ts"
+  }
+  ```
 
 - Create `.env` (I will use the `.env.example` file instead when pushing but in reality we use the `.env` file)
 
-```env
-// .env
+  ```env
+  // .env
 
-PORT=8080
-```
+  PORT=8080
+  ```
+
+- Test Server
+
+  - Start the development server
+
+    ```bash
+    npm run dev
+    ```
+
+  - In the terminal, you should see:
+
+    ```markdown
+    Server listening on port 8080
+    ```
+
+  - Open your browser or Postman (use GET method) and navigate to::
+
+    ```bash
+    http://localhost:8080/
+    ```
+
+  - You should see the following response:
+
+    ```json
+    {
+      "response": "Hello world ! I'm 1991"
+    }
+    ```
